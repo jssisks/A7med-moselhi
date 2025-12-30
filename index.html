@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bank 2025 Exam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <h1>Bank 2025 Exam</h1>
+      <p class="sub">Smart practice – one question per page – auto correction</p>
+    </header>
+
+    <!-- شاشة البداية -->
+    <section id="start-screen" class="screen active">
+      <h2 class="screen-title">Ready to start?</h2>
+      <p class="screen-text">
+        اختر عدد الأسئلة اللي حابب تتدرب عليها، واضغط Start Exam عشان تبدأ.
+      </p>
+
+      <div class="start-controls">
+        <label for="question-count">Number of questions:</label>
+        <input
+          type="number"
+          id="question-count"
+          min="5"
+          max="600"
+          step="5"
+          value="20"
+        />
+
+        <div class="difficulty-wrap">
+          <label>Mode:</label>
+          <div class="pill-group">
+            <button class="pill active" data-mode="mixed">Mixed</button>
+            <button class="pill" data-mode="sequential">Sequential</button>
+            <button class="pill" data-mode="random">Random</button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="primary-btn big">
+          Start Exam
+        </button>
+      </div>
+
+      <div class="hint">
+        <span class="dot"></span>
+        <p>You can always restart the exam with different settings.</p>
+      </div>
+    </section>
+
+    <!-- شاشة الامتحان -->
+    <main id="quiz-screen" class="screen">
+      <div class="top-bar">
+        <span id="page-indicator"></span>
+        <span id="timer-indicator"></span>
+      </div>
+
+      <div id="quiz-container"><!-- السؤال يترسم هنا --></div>
+
+      <footer class="controls">
+        <button id="prev-btn">Previous</button>
+        <button id="check-btn">Check</button>
+        <button id="next-btn">Next</button>
+        <button id="finish-btn" class="accent">Finish Exam</button>
+      </footer>
+    </main>
+
+    <!-- شاشة النتيجة -->
+    <section id="result-screen" class="screen">
+      <div class="result-card">
+        <h2>Exam Result</h2>
+        <p id="score-text"></p>
+        <div class="result-stats">
+          <div>
+            <span class="label">Correct</span>
+            <span class="value" id="correct-count"></span>
+          </div>
+          <div>
+            <span class="label">Wrong</span>
+            <span class="value" id="wrong-count"></span>
+          </div>
+          <div>
+            <span class="label">Time</span>
+            <span class="value" id="time-spent"></span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="retry-same" class="primary-btn">
+            Retry same set
+          </button>
+          <button id="new-exam" class="secondary-btn">
+            New exam
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2025 – Ahmed Moselhi</p>
+    </footer>
+  </div>
+
+  <!-- ترتيب مهم: السكربت -->
+  <script src="script.js"></script>
+</body>
+</html>
